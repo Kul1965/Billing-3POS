@@ -1,4 +1,4 @@
-const CACHE_NAME='smart-pos-v36';
+const CACHE_NAME='billing-bp3-v1';
 const CORE=['./','./index.html','./manifest.json','./icons/app-icon.svg','./qrcode.min.js'];
 const CDN=[
  'https://cdn.tailwindcss.com',
@@ -14,13 +14,12 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>k.startsWith('smartretail-pos-')&&k!==CACHE_NAME).map(k=>caches.delete(k)));
+ await Promise.all(keys.filter(k=>k.startsWith('billing-')&&k!==CACHE_NAME).map(k=>caches.delete(k)));
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
- const url=new URL(req.url);
  if(req.mode==='navigate'){
   event.respondWith((async()=>{
    try{const response=await fetch(req);if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put('./index.html',response.clone());}return response;}
@@ -31,10 +30,7 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
   const cached=await caches.match(req);
   if(cached)return cached;
-  try{
-   const response=await fetch(req);
-   if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(req,response.clone());}
-   return response;
-  }catch(e){return Response.error();}
+  try{const response=await fetch(req);if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(req,response.clone());}return response;}
+  catch(e){return Response.error();}
  })());
 });
