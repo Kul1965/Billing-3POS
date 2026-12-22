@@ -1,5 +1,5 @@
-const CACHE_NAME='billing-bp3-v3';
-const CORE=['./','./index.html','./manifest.json','./icons/bp3-icon-v3.svg','./qrcode.min.js'];
+const CACHE_NAME='billing-bp3-v4';
+const CORE=['./','./index.html','./manifest.json?v=4','./icons/bp3-icon-v4.svg','./qrcode.min.js'];
 const CDN=[
  'https://cdn.tailwindcss.com',
  'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
