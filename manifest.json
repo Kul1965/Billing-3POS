@@ -1,14 +1,14 @@
 {
-  "id": "./",
-  "name": "Smart POS",
-  "short_name": "Smart POS",
-  "description": "Smart POS offline billing, stock and order manager",
+  "id": "./bp3/",
+  "name": "Billing-3POS",
+  "short_name": "Billing-3POS",
+  "description": "Billing-3POS offline billing, stock and order manager",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#051d14",
-  "theme_color": "#051d14",
+  "background_color": "#061638",
+  "theme_color": "#061638",
   "icons": [
     {
       "src": "./icons/app-icon.svg",
