@@ -11,7 +11,7 @@
   "theme_color": "#061638",
   "icons": [
     {
-      "src": "./icons/bp3-icon-v3.svg?v=3",
+      "src": "./icons/bp3-icon-v4.svg?v=4",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
