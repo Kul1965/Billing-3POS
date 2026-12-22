@@ -1,5 +1,5 @@
-const CACHE_NAME='billing-bp3-v1';
-const CORE=['./','./index.html','./manifest.json','./icons/app-icon.svg','./qrcode.min.js'];
+const CACHE_NAME='billing-bp3-v2';
+const CORE=['./','./index.html','./manifest.json','./icons/bp3-icon-v2.svg','./qrcode.min.js'];
 const CDN=[
  'https://cdn.tailwindcss.com',
  'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
@@ -24,13 +24,11 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
    try{const response=await fetch(req);if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put('./index.html',response.clone());}return response;}
    catch(e){return (await caches.match(req))||(await caches.match('./index.html'))||Response.error();}
-  })());
-  return;
+  })());return;
  }
  event.respondWith((async()=>{
-  const cached=await caches.match(req);
-  if(cached)return cached;
-  try{const response=await fetch(req);if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(req,response.clone());}return response;}
-  catch(e){return Response.error();}
+  const cached=await caches.match(req);if(cached)return cached;
+  try{const response=await fetch(req);if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put(req,response.clone());}return response;
+  }catch(e){return Response.error();}
  })());
 });
