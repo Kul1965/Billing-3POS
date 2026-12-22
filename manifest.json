@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Smart POS",
+  "short_name": "Smart POS",
+  "description": "Smart POS offline billing, stock and order manager",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#051d14",
+  "theme_color": "#051d14",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
