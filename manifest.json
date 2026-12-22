@@ -1,5 +1,5 @@
 {
-  "id": "./bp3/",
+  "id": "./?app=bp3",
   "name": "Billing-3POS",
   "short_name": "Billing-3POS",
   "description": "Billing-3POS offline billing, stock and order manager",
@@ -11,8 +11,8 @@
   "theme_color": "#061638",
   "icons": [
     {
-      "src": "./icons/app-icon.svg",
-      "sizes": "any",
+      "src": "./icons/bp3-icon-v2.svg",
+      "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
