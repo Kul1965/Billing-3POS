@@ -39,6 +39,9 @@
     .order-assigned { background: linear-gradient(150deg, #0b3438 0%, #092c22 100%); border: 2px solid #2dd4bf; border-radius: 14px; }
     .order-delivered { background: linear-gradient(150deg, #0c3d29 0%, #062216 100%); border: 2px solid #34d399; border-radius: 14px; }
     .order-custom { background: linear-gradient(150deg, #153142 0%, #09291e 100%); border: 2px solid #38bdf8; border-radius: 14px; }
+    .order-preparing { background: linear-gradient(150deg, #153b45 0%, #09291e 100%); border: 2px solid #38bdf8; border-radius: 14px; }
+    .order-ready { background: linear-gradient(150deg, #453512 0%, #09291e 100%); border: 2px solid #f4c430; border-radius: 14px; }
+    .order-cancelled { background: linear-gradient(150deg, #45201d 0%, #20120f 100%); border: 2px solid #fb7185; border-radius: 14px; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: rgba(5,29,20,0.97); border-top: 1px solid #185e43; backdrop-filter: blur(10px); }
     .nav-item.active { color: #f4c430; background: rgba(244,196,48,0.14); }
     .nav-item { color: #a7f3d0; }
@@ -753,12 +756,12 @@
     }
 
     function renderOrders(){
-      const b=biz(), sts=['NEW','ASSIGNED','DELIVERED','CANCELLED',...b.customStatuses];
+      const b=biz(), sts=[...new Set(['NEW','ASSIGNED','ACCEPTED','PREPARING','READY','ON THE WAY','ARRIVED','DELIVERED','CANCELLED',...(Array.isArray(b.customStatuses)?b.customStatuses:[])])];
       document.getElementById('ord-count').textContent=b.orders.length+' Orders';
       document.getElementById('ord-filters').innerHTML=['ALL',...sts].map(s=>`<button onclick="ordFilter='${esc(s)}';renderOrders()" class="px-2.5 py-1 rounded-full text-[10.5px] font-bold whitespace-nowrap ${ordFilter===s?'btn-gold':'btn-dark'}">${esc(s)}</button>`).join('');
       const list=ordFilter==='ALL'?b.orders:b.orders.filter(o=>o.status===ordFilter);
       document.getElementById('orders-list').innerHTML=list.map(o=>{
-        const cls=o.status==='NEW'?'order-new':o.status==='ASSIGNED'?'order-assigned':o.status==='DELIVERED'?'order-delivered':'order-custom';
+        const st=String(o.status||'NEW').toUpperCase(), cls=st==='NEW'?'order-new':st==='ASSIGNED'||st==='ON THE WAY'?'order-assigned':st==='ACCEPTED'||st==='PREPARING'?'order-preparing':st==='READY'||st==='ARRIVED'?'order-ready':st==='DELIVERED'?'order-delivered':st==='CANCELLED'?'order-cancelled':'order-custom';
         return `<div class="${cls} p-3 space-y-2"><div class="flex justify-between"><div><b>${o.id}</b> <span class="text-[10px] px-2 py-0.5 rounded bg-black/40 text-[#f4c430] font-black">${esc(o.status)}</span><div class="text-xs text-emerald-100">${esc(o.customerName)} | ${esc(o.payment)}</div></div><b class="text-[#f4c430]">${fmt(o.total)}</b></div><div class="grid grid-cols-2 gap-1.5"><select onchange="setPorter('${o.id}',this.value)" class="inp py-1.5 text-xs"><option value="">-- Porter --</option>${b.porters.map(p=>`<option ${o.porter===p?'selected':''}>${esc(p)}</option>`).join('')}</select><select onchange="setStatus('${o.id}',this.value)" class="inp py-1.5 text-xs">${sts.map(s=>`<option ${o.status===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div><button onclick="shareOrderChat('${o.id}')" class="btn-dark w-full py-1.5 text-[11px]">Share Status to Chat</button></div>`;
       }).join('');
     }
